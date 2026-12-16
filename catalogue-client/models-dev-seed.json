@@ -1,0 +1,58 @@
+{
+  "example": {
+    "id": "example",
+    "name": "Example Provider",
+    "models": {
+      "model-a": {
+        "id": "model-a",
+        "name": "Example Model A",
+        "tool_call": true,
+        "reasoning": true,
+        "reasoning_options": [
+          { "type": "effort", "values": ["low", "medium", "high"] }
+        ],
+        "limit": { "context": 128000, "output": 8192 },
+        "cost": { "input": 1.25, "output": 5, "cache_read": 0.25 }
+      }
+    }
+  },
+  "openai": {
+    "id": "openai",
+    "name": "Example OpenAI-Compat",
+    "models": {
+      "model-a": {
+        "id": "model-a",
+        "name": "Example Model A",
+        "tool_call": true,
+        "limit": { "context": 128000, "output": 16384 },
+        "cost": { "input": 1.25, "output": 5, "cache_read": 0.25 }
+      }
+    }
+  },
+  "opencode-go": {
+    "id": "opencode-go",
+    "name": "Example Go",
+    "models": {
+      "model-a": {
+        "id": "model-a",
+        "name": "Example Model A",
+        "tool_call": true,
+        "limit": { "context": 128000, "output": 8192 },
+        "cost": { "input": 0.15, "output": 0.6, "cache_read": 0.003 }
+      }
+    }
+  },
+  "opencode-zen": {
+    "id": "opencode-zen",
+    "name": "Example Zen",
+    "models": {
+      "model-a": {
+        "id": "model-a",
+        "name": "Example Model A",
+        "tool_call": true,
+        "limit": { "context": 128000, "output": 8192 },
+        "cost": { "input": 0, "output": 0 }
+      }
+    }
+  }
+}

@@ -1,0 +1,343 @@
+/**
+ * Muses — locale-aware vagueness lexicon.
+ *
+ * `isVaguePrompt` is a heuristic, not an LLM. To stay accurate in non-en
+ * locales, we ship a small lexicon of vague-phrase indicators and an
+ * imperative-verb allow-list per locale.
+ *
+ * Per ADR-0049: en-AU + es-ES, fr-FR, de-DE, ja-JP at v1. Other locales
+ * fall through to en-AU heuristics.
+ */
+
+import type { VaguePromptLocale } from '../types';
+
+interface Lexicon {
+  readonly vaguePhrases: ReadonlyArray<RegExp>;
+  readonly imperativeVerbs: ReadonlySet<string>;
+  readonly filePath: RegExp;
+  readonly atMention: RegExp;
+  readonly skillRef: RegExp;
+  readonly commandRef: RegExp;
+}
+
+const FILE_PATH: RegExp = /(?:^|\s)(?:\.{0,2}\/)?[\w./-]+\.[a-z0-9]{1,6}\b|\B@\w+\/\w+/i;
+const AT_MENTION: RegExp = /@\w+/;
+const SKILL_REF: RegExp = /\$\w+/;
+const COMMAND_REF: RegExp = /^\s*\/\w+/;
+
+const EN_AU: Lexicon = {
+  vaguePhrases: [
+    /^\s*(?:check|review|look at|examine|inspect)\s+(?:all|everything|the|this)\b/i,
+    /^\s*(?:make it better|improve this|fix it|is this good|is this okay|what do you think)\b/i,
+    /^\s*(?:help me with|can you do|do the thing)\b/i,
+    /^\s*(?:tidy up|clean up|sort out)\b/i,
+  ],
+  imperativeVerbs: new Set([
+    'add',
+    'write',
+    'fix',
+    'refactor',
+    'rename',
+    'extract',
+    'split',
+    'merge',
+    'delete',
+    'remove',
+    'create',
+    'implement',
+    'build',
+    'design',
+    'document',
+    'explain',
+    'describe',
+    'summarise',
+    'test',
+    'cover',
+    'mock',
+    'stub',
+    'ship',
+    'deploy',
+    'release',
+    'rollback',
+    'compare',
+    'find',
+    'search',
+    'show',
+    'list',
+    'print',
+    'render',
+    'draw',
+    'plot',
+    'update',
+    'bump',
+    'set',
+    'configure',
+    'enable',
+    'disable',
+    'toggle',
+    'investigate',
+    'diagnose',
+    'debug',
+    'reproduce',
+    'bisect',
+    'audit',
+    'scan',
+    'verify',
+    'validate',
+    'review',
+    'reviews',
+  ]),
+  filePath: FILE_PATH,
+  atMention: AT_MENTION,
+  skillRef: SKILL_REF,
+  commandRef: COMMAND_REF,
+};
+
+const EN_US: Lexicon = {
+  ...EN_AU,
+  vaguePhrases: [
+    /^\s*(?:check|review|look at|examine|inspect)\s+(?:all|everything|the|this)\b/i,
+    /^\s*(?:make it better|improve this|fix it|is this good|is this okay|what do you think)\b/i,
+    /^\s*(?:help me with|can you do|do the thing)\b/i,
+    /^\s*(?:tidy up|clean up|sort out)\b/i,
+  ],
+};
+
+const ES_ES: Lexicon = {
+  vaguePhrases: [
+    /^\s*(?:revisa|examina|mira|comprueba)\s+(?:todo|esto|el|la)\b/i,
+    /^\s*(?:mejora esto|arréglalo|está bien|qué opinas|qué te parece)\b/i,
+    /^\s*(?:ayúdame con|puedes hacer)\b/i,
+    /^\s*(?:limpia|ordena)\b/i,
+  ],
+  imperativeVerbs: new Set([
+    'añade',
+    'escribe',
+    'corrige',
+    'refactoriza',
+    'renombra',
+    'extrae',
+    'divide',
+    'fusiona',
+    'elimina',
+    'crea',
+    'implementa',
+    'construye',
+    'diseña',
+    'documenta',
+    'explica',
+    'describe',
+    'resume',
+    'prueba',
+    'cubre',
+    'simula',
+    'publica',
+    'despliega',
+    'libera',
+    'busca',
+    'muestra',
+    'lista',
+    'imprime',
+    'actualiza',
+    'configura',
+    'activa',
+    'desactiva',
+    'investiga',
+    'diagnostica',
+    'depurar',
+    'reproduce',
+    'biseca',
+    'audita',
+    'escanea',
+    'verifica',
+    'valida',
+    'comprueba',
+  ]),
+  filePath: FILE_PATH,
+  atMention: AT_MENTION,
+  skillRef: SKILL_REF,
+  commandRef: COMMAND_REF,
+};
+
+const FR_FR: Lexicon = {
+  vaguePhrases: [
+    /^\s*(?:vérifie|examine|regarde|inspecte)\s+(?:tout|ce|cette|le|la)\b/i,
+    /^\s*(?:améliore ça|répare|est-ce bien|qu'en penses-tu)\b/i,
+    /^\s*(?:aide-moi|peux-tu faire)\b/i,
+    /^\s*(?:range|nettoie)\b/i,
+  ],
+  imperativeVerbs: new Set([
+    'ajoute',
+    'écris',
+    'corrige',
+    'refactore',
+    'renomme',
+    'extrais',
+    'divise',
+    'fusionne',
+    'supprime',
+    'crée',
+    'implémente',
+    'construis',
+    'conçois',
+    'documente',
+    'explique',
+    'décris',
+    'résume',
+    'teste',
+    'couvre',
+    'simule',
+    'publie',
+    'déploie',
+    'livre',
+    'cherche',
+    'affiche',
+    'liste',
+    'imprime',
+    'mets à jour',
+    'configure',
+    'active',
+    'désactive',
+    'enquête',
+    'diagnostique',
+    'débogue',
+    'reproduis',
+    'bissecte',
+    'audite',
+    'scanne',
+    'vérifie',
+    'valide',
+  ]),
+  filePath: FILE_PATH,
+  atMention: AT_MENTION,
+  skillRef: SKILL_REF,
+  commandRef: COMMAND_REF,
+};
+
+const DE_DE: Lexicon = {
+  vaguePhrases: [
+    /^\s*(?:prüfe|untersuche|sieh dir|inspiziere)\s+(?:alles|das|die|der)\b/i,
+    /^\s*(?:verbessere das|repariere|ist das gut|was meinst du)\b/i,
+    /^\s*(?:hilf mir|kannst du)\b/i,
+    /^\s*(?:räume auf|säubere)\b/i,
+  ],
+  imperativeVerbs: new Set([
+    'füge',
+    'schreibe',
+    'korrigiere',
+    'refaktoriere',
+    'benenne',
+    'extrahiere',
+    'teile',
+    'führe',
+    'lösche',
+    'erstelle',
+    'implementiere',
+    'baue',
+    'entwerfe',
+    'dokumentiere',
+    'erkläre',
+    'beschreibe',
+    'fasse',
+    'teste',
+    'abdecken',
+    'simuliere',
+    'veröffentliche',
+    'stelle bereit',
+    'liefere',
+    'suche',
+    'zeige',
+    'liste',
+    'drucke',
+    'aktualisiere',
+    'konfiguriere',
+    'aktiviere',
+    'deaktiviere',
+    'untersuche',
+    'diagnostiziere',
+    'debugge',
+    'reproduziere',
+    'bisectiere',
+    'auditiere',
+    'scanne',
+    'verifiziere',
+    'validiere',
+    'prüfe',
+  ]),
+  filePath: FILE_PATH,
+  atMention: AT_MENTION,
+  skillRef: SKILL_REF,
+  commandRef: COMMAND_REF,
+};
+
+const JA_JP: Lexicon = {
+  vaguePhrases: [
+    /^\s*(?:全部|すべて|この|その)(?:を|は)?(?:確認|チェック|見て|調べて)/,
+    /^\s*(?:直して|改善して|良い|どうか)/,
+    /^\s*(?:助けて|お願い|やって)/,
+  ],
+  imperativeVerbs: new Set([
+    '追加',
+    '書いて',
+    '修正',
+    'リファクタ',
+    'リネーム',
+    '抽出',
+    '分割',
+    '統合',
+    '削除',
+    '作成',
+    '実装',
+    '構築',
+    '設計',
+    '文書化',
+    '説明',
+    '記述',
+    '要約',
+    'テスト',
+    'カバー',
+    'モック',
+    '公開',
+    'デプロイ',
+    'リリース',
+    '検索',
+    '表示',
+    '一覧',
+    '印刷',
+    '更新',
+    '設定',
+    '有効',
+    '無効',
+    '調査',
+    '診断',
+    'デバッグ',
+    '再現',
+    '二分',
+    '監査',
+    'スキャン',
+    '検証',
+    '確認',
+  ]),
+  filePath: FILE_PATH,
+  atMention: AT_MENTION,
+  skillRef: SKILL_REF,
+  commandRef: COMMAND_REF,
+};
+
+const LEXICONS: Record<VaguePromptLocale, Lexicon> = {
+  'en-AU': EN_AU,
+  'en-US': EN_US,
+  'es-ES': ES_ES,
+  'fr-FR': FR_FR,
+  'de-DE': DE_DE,
+  'ja-JP': JA_JP,
+};
+
+export function supportsLocale(locale: string): locale is VaguePromptLocale {
+  return Object.prototype.hasOwnProperty.call(LEXICONS, locale);
+}
+
+export function getVagueLexicon(locale: string): Lexicon {
+  if (supportsLocale(locale)) return LEXICONS[locale];
+  return LEXICONS['en-AU'];
+}

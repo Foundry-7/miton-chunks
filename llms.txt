@@ -1,0 +1,34 @@
+# miton-chunks — copy-paste code chunks for AI coding agents
+
+> MIT-licensed, unmaintained Dec 2026 snapshot chunks extracted from a frozen AI IDE codebase. Each folder is standalone (or says exactly what it pairs with), with tests where they could be made standalone and design/mechanics docs explaining decisions, invariants, and host seams. Copy a folder and adapt it; there is no package to install and no support.
+
+## Routing and models
+
+- [auto-routing](https://github.com/Foundry-7/miton-chunks/tree/main/auto-routing): Evidence-aware model routing: capability demand, eligibility, shrunk lab priors, ledger health, fallback chains, route cache, plus pure-TypeScript classifier heads (TF-IDF/Bayes) for task classification. Start with README.md, then DESIGN.md / MECHANICS.md.
+- [cli-routing-policy](https://github.com/Foundry-7/miton-chunks/tree/main/cli-routing-policy): CLI runtime policy: 7-day usage-ledger health scoring, auto/manual/off fallback rerouting, treasury headroom budget gates, cost estimation with labelled rate sources. Pairs with auto-routing and catalogue-client.
+- [catalogue-client](https://github.com/Foundry-7/miton-chunks/tree/main/catalogue-client): Offline-first models.dev catalogue client: live fetch, 24h cache, vendored synthetic seed; defensive decoding of capabilities and reasoning options.
+- [ollama-adapter](https://github.com/Foundry-7/miton-chunks/tree/main/ollama-adapter): Ollama provider with NDJSON streaming, per-request vs server-scoped knobs split, and /api/show capability probing so tool support is verified, not guessed.
+- [matchmaker](https://github.com/Foundry-7/miton-chunks/tree/main/matchmaker): Local-model matching logic: lab resolution by longest prefix against vendored logo assets, hardware fingerprint, recommendation filters.
+
+## Agent runtime building blocks
+
+- [moirai](https://github.com/Foundry-7/miton-chunks/tree/main/moirai): Persistent milestone/task dependency engine for AI agents (pure, UI-free), plus drift detection, blueprints, and project scaffolding.
+- [automaton](https://github.com/Foundry-7/miton-chunks/tree/main/automaton): Durable workflow-graph execution with validation, topological ordering, subgraph composition, and stall detection.
+- [forge](https://github.com/Foundry-7/miton-chunks/tree/main/forge): Context compression, cache breakpoint planning, and payload shrinking for long agent sessions.
+- [skills-prompt](https://github.com/Foundry-7/miton-chunks/tree/main/skills-prompt): Skill registry/invocation with safety-gated self-evolution proposals, plus a structured prompt library (zod).
+- [agents-sync](https://github.com/Foundry-7/miton-chunks/tree/main/agents-sync): Generate Claude Code, Codex, OpenCode, and agy skills/settings from one agents/ source folder; --check fails on missing, stale, or extra outputs.
+- [companion-protocol](https://github.com/Foundry-7/miton-chunks/tree/main/companion-protocol): Transport-independent snapshot+delta sync protocol for companion clients (snapshot; libp2p transport pieces not test-run at extraction).
+- [acp-server-reference](https://github.com/Foundry-7/miton-chunks/tree/main/acp-server-reference): Agent Client Protocol server as coupled reference; see COUPLING.md for the un-welding map.
+
+## Developer workflow and release
+
+- [gate-suite](https://github.com/Foundry-7/miton-chunks/tree/main/gate-suite): Affected-test selection contract shared by a pre-push hook and CI in Turbo monorepos.
+- [lint-pack](https://github.com/Foundry-7/miton-chunks/tree/main/lint-pack): Greppable guardrail lints (design tokens, raw palette, model display names, ADR close-out, docs spelling) as adaptable patterns.
+- [release-pipeline](https://github.com/Foundry-7/miton-chunks/tree/main/release-pipeline): Tauri signed-release matrix, feed checksum validation, and portable Git-Bash bundling for Windows builds.
+- [gitforge](https://github.com/Foundry-7/miton-chunks/tree/main/gitforge): Forge-agnostic Git/PR core: host detection, patch parsing, review deltas, merge-gate conditions (per-forge adapters excluded, documented).
+
+## Credentials, docs, and reference
+
+- [vault-env](https://github.com/Foundry-7/miton-chunks/tree/main/vault-env): Node credential resolution and env-file parsing with explicit source provenance. A pattern, not an audited security product.
+- [docs-playbook](https://github.com/Foundry-7/miton-chunks/tree/main/docs-playbook): Verbatim process documents: ADR close-out contract, decision protocol, development lifecycle, headless agent runner design.
+- [reference](https://github.com/Foundry-7/miton-chunks/tree/main/reference): Reference only: shell-confinement design notes, UI specimens, eval corpora, dashboard fixture.

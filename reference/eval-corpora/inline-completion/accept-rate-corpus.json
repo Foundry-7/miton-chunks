@@ -1,0 +1,31 @@
+{
+  "version": "1",
+  "description": "Curated cases for the informational accept-rate metric (ADR-0197 §20.4.3) — hand-picked, not gated.",
+  "cases": [
+    {
+      "id": "ts-function",
+      "prefix": "function add(left: number, right: number) {\n  ",
+      "expectedCompletion": "return left + right;\n}"
+    },
+    {
+      "id": "react-handler",
+      "prefix": "const handleClick = () => {\n  ",
+      "expectedCompletion": "setOpen(true);\n}"
+    },
+    {
+      "id": "rust-result",
+      "prefix": "fn load() -> Result<String, Error> {\n    ",
+      "expectedCompletion": "Ok(String::new())\n}"
+    },
+    {
+      "id": "python-loop",
+      "prefix": "for item in items:\n    ",
+      "expectedCompletion": "print(item)"
+    },
+    {
+      "id": "sql-filter",
+      "prefix": "SELECT * FROM users WHERE ",
+      "expectedCompletion": "active = true;"
+    }
+  ]
+}

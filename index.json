@@ -1,0 +1,199 @@
+{
+  "name": "miton-chunks",
+  "description": "MIT-licensed standalone code chunks for building AI coding agents: model routing, milestone engine, harness config sync, context compression, workflow graphs, Ollama adapter, Tauri release scripts. Unmaintained Dec 2026 snapshots.",
+  "snapshotDate": "2026-12",
+  "license": "MIT",
+  "repository": "https://github.com/Foundry-7/miton-chunks",
+  "chunks": [
+    {
+      "name": "auto-routing",
+      "path": "auto-routing",
+      "summary": "Evidence-aware model routing: capability demand, eligibility, shrunk lab priors, ledger health, fallback chains; plus pure-TypeScript task classifier heads (TF-IDF/Bayes/FastText-style).",
+      "keywords": ["llm routing", "model selection", "cost optimization", "fallback", "health scoring", "task classification"],
+      "entryPoints": ["auto-routing/routing.ts", "auto-routing/scoring.ts", "auto-routing/health.ts"],
+      "dependsOnChunks": ["catalogue-client (types, optional)"],
+      "testCommand": "vitest run auto-routing",
+      "status": "tests-pass"
+    },
+    {
+      "name": "cli-routing-policy",
+      "path": "cli-routing-policy",
+      "summary": "CLI runtime routing policy: 7-day usage-ledger health, auto/manual/off fallback rerouting, treasury headroom budget gates, cost estimation with labelled rate sources.",
+      "keywords": ["fallback routing", "usage ledger", "budget gates", "cli", "model health"],
+      "entryPoints": ["cli-routing-policy/routing.ts", "cli-routing-policy/cliHealth.ts", "cli-routing-policy/planUsage.ts"],
+      "dependsOnChunks": ["auto-routing", "catalogue-client"],
+      "testCommand": "vitest run cli-routing-policy",
+      "status": "tests-pass"
+    },
+    {
+      "name": "catalogue-client",
+      "path": "catalogue-client",
+      "summary": "Offline-first models.dev catalogue client: live fetch, 24h cache, synthetic dated seed; defensive decoding of capabilities and reasoning options.",
+      "keywords": ["models.dev", "model catalogue", "llm pricing", "context window", "offline-first"],
+      "entryPoints": ["catalogue-client/modelsDevCatalogue.ts"],
+      "dependsOnChunks": [],
+      "testCommand": "tsc --noEmit --types node --module esnext --moduleResolution bundler --target es2022 --resolveJsonModule on catalogue-client files",
+      "status": "typecheck-clean (upstream test omitted: provider-coupled)"
+    },
+    {
+      "name": "ollama-adapter",
+      "path": "ollama-adapter",
+      "summary": "Ollama provider: NDJSON streaming, per-request vs server-scoped knobs split, /api/show verified tool-support probing. Tauri install/launch wrappers included as reference.",
+      "keywords": ["ollama", "local llm", "tool calling", "capability probe", "ndjson"],
+      "entryPoints": ["ollama-adapter/ollama.ts", "ollama-adapter/base.ts", "ollama-adapter/knobs.ts"],
+      "dependsOnChunks": [],
+      "testCommand": "vitest run ollama-adapter",
+      "status": "tests-pass"
+    },
+    {
+      "name": "matchmaker",
+      "path": "matchmaker",
+      "summary": "Local-model matching pure logic: lab resolution by longest prefix against vendored logos (public/provider-logos), hardware fingerprint, recommendation filters.",
+      "keywords": ["local models", "model recommendation", "hardware fingerprint", "provider logos"],
+      "entryPoints": ["matchmaker/modelLabs.ts", "matchmaker/recommendationFilters.ts", "matchmaker/machineFingerprint.ts"],
+      "dependsOnChunks": [],
+      "testCommand": "vitest run matchmaker (from repo root; logo test resolves public/)",
+      "status": "tests-pass"
+    },
+    {
+      "name": "moirai",
+      "path": "moirai",
+      "summary": "Persistent milestone/task dependency engine (pure, UI-free) with drift detection, blueprints, attention nudges, and project scaffolding.",
+      "keywords": ["milestones", "task dependencies", "project goals", "agent planning"],
+      "entryPoints": ["moirai/moirai.ts", "moirai/sentinel.ts", "moirai/blueprint.ts"],
+      "dependsOnChunks": [],
+      "testCommand": "vitest run moirai",
+      "status": "tests-pass"
+    },
+    {
+      "name": "agents-sync",
+      "path": "agents-sync",
+      "summary": "Generate Claude Code, Codex, OpenCode, and agy skills/settings from one agents/ source folder; --check fails on missing, stale, or extra outputs.",
+      "keywords": ["claude code skills", "codex config", "opencode", "agents.md", "harness sync"],
+      "entryPoints": ["agents-sync/agents-sync.mjs"],
+      "dependsOnChunks": [],
+      "testCommand": "node agents-sync/agents-sync.mjs --check (against your fixture tree)",
+      "status": "fixture-verified"
+    },
+    {
+      "name": "skills-prompt",
+      "path": "skills-prompt",
+      "summary": "Skill registry/invocation/routing plus safety-gated self-evolution proposals; structured prompt library (zod).",
+      "keywords": ["agent skills", "skill registry", "SKILL.md", "prompt library"],
+      "entryPoints": ["skills-prompt/skills/", "skills-prompt/muses/"],
+      "dependsOnChunks": [],
+      "testCommand": "vitest run skills-prompt",
+      "status": "tests-pass"
+    },
+    {
+      "name": "forge",
+      "path": "forge",
+      "summary": "Context compression, cache breakpoint planning, and payload shrinking for long agent sessions.",
+      "keywords": ["context compression", "prompt caching", "token budget", "llm context"],
+      "entryPoints": ["forge/condenser.ts", "forge/cachePlan.ts", "forge/caching.ts"],
+      "dependsOnChunks": [],
+      "testCommand": "vitest run forge",
+      "status": "tests-pass"
+    },
+    {
+      "name": "automaton",
+      "path": "automaton",
+      "summary": "Durable workflow-graph execution: validation, topological ordering, subgraph composition, stall detection.",
+      "keywords": ["workflow engine", "durable execution", "agent workflows", "graph runner"],
+      "entryPoints": ["automaton/executor.ts", "automaton/subgraphExecutor.ts"],
+      "dependsOnChunks": [],
+      "testCommand": "vitest run automaton",
+      "status": "tests-pass"
+    },
+    {
+      "name": "gitforge",
+      "path": "gitforge",
+      "summary": "Forge-agnostic Git/PR core: host detection, patch parsing, review deltas, merge-gate conditions. Per-forge adapters excluded (Tauri-bound in the original).",
+      "keywords": ["gitlab api", "bitbucket api", "git forge", "pull request automation"],
+      "entryPoints": ["gitforge/client.ts", "gitforge/detect.ts", "gitforge/reviewDeltas.ts", "gitforge/autoMerge.ts"],
+      "dependsOnChunks": [],
+      "testCommand": "vitest run gitforge",
+      "status": "tests-pass (core only)"
+    },
+    {
+      "name": "companion-protocol",
+      "path": "companion-protocol",
+      "summary": "Transport-independent snapshot+delta sync protocol for companion clients: pairing, replay/idempotency, bounded frames, plan actions.",
+      "keywords": ["sync protocol", "snapshot delta", "offline-first sync", "libp2p"],
+      "entryPoints": ["companion-protocol/contract.ts", "companion-protocol/projection.ts", "companion-protocol/deltas.ts"],
+      "dependsOnChunks": ["libp2p packages for transport pieces"],
+      "testCommand": "vitest run companion-protocol (requires libp2p deps from its README)",
+      "status": "snapshot (not test-run at extraction)"
+    },
+    {
+      "name": "vault-env",
+      "path": "vault-env",
+      "summary": "Node credential resolution and env-file parsing with explicit source provenance. Pattern, not an audited security product.",
+      "keywords": ["credentials", "env file parser", "secrets handling", "dotenv"],
+      "entryPoints": ["vault-env/env.ts", "vault-env/credentials.ts", "vault-env/node.ts"],
+      "dependsOnChunks": [],
+      "testCommand": "vitest run vault-env",
+      "status": "tests-pass"
+    },
+    {
+      "name": "gate-suite",
+      "path": "gate-suite",
+      "summary": "Affected-test selection contract shared by pre-push hook and CI in Turbo monorepos, with duration budgets and visual attestations.",
+      "keywords": ["turbo", "affected tests", "monorepo ci", "pre-push hook"],
+      "entryPoints": ["gate-suite/gate-suite.mjs"],
+      "dependsOnChunks": [],
+      "testCommand": "node --test gate-suite/gate-suite.test.mjs",
+      "status": "tests-pass"
+    },
+    {
+      "name": "lint-pack",
+      "path": "lint-pack",
+      "summary": "Greppable guardrail lints: design tokens, raw palette, model display names, canonical UI, ADR close-out, docs spelling.",
+      "keywords": ["lint rules", "design tokens", "adr", "ci checks"],
+      "entryPoints": ["lint-pack/lint-design-tokens.mjs", "lint-pack/lint-model-display.mjs", "lint-pack/lint-adr-closeout.mjs"],
+      "dependsOnChunks": [],
+      "testCommand": "node --check on each script (upstream tests omitted: assert author's tree)",
+      "status": "syntax-checked snapshot"
+    },
+    {
+      "name": "release-pipeline",
+      "path": "release-pipeline",
+      "summary": "Tauri signed-release matrix, feed checksum validation, and portable Git-Bash bundling for Windows builds.",
+      "keywords": ["tauri", "code signing", "release automation", "git bash", "updater feed"],
+      "entryPoints": ["release-pipeline/release-matrix.mjs", "release-pipeline/package-git-bash.mjs"],
+      "dependsOnChunks": [],
+      "testCommand": "node --test release-pipeline/package-git-bash.test.mjs (7/8; one pre-existing macOS path assertion)",
+      "status": "syntax-checked snapshot"
+    },
+    {
+      "name": "acp-server-reference",
+      "path": "acp-server-reference",
+      "summary": "Agent Client Protocol server as coupled reference implementation; COUPLING.md maps every seam and a suggested un-welding order.",
+      "keywords": ["acp", "agent client protocol", "editor integration"],
+      "entryPoints": ["acp-server-reference/acpServer.ts", "acp-server-reference/COUPLING.md"],
+      "dependsOnChunks": ["@agentclientprotocol/sdk (in original)"],
+      "testCommand": "none (reference only)",
+      "status": "reference-only"
+    },
+    {
+      "name": "docs-playbook",
+      "path": "docs-playbook",
+      "summary": "Verbatim process documents: ADR close-out contract, decision protocol, development lifecycle, headless agent runner design.",
+      "keywords": ["adr", "decision protocol", "development lifecycle", "agent runner design"],
+      "entryPoints": ["docs-playbook/adr-closeout-contract.md", "docs-playbook/headless-runner.md"],
+      "dependsOnChunks": [],
+      "testCommand": "none (documents)",
+      "status": "reference copies"
+    },
+    {
+      "name": "reference",
+      "path": "reference",
+      "summary": "Reference material: shell-confinement design notes, UI specimens, eval corpora, dashboard fixture. Not libraries.",
+      "keywords": ["sandboxing", "seatbelt", "landlock", "appcontainer", "ui specimens", "eval corpora"],
+      "entryPoints": ["reference/confinement.md", "reference/specimens/", "reference/eval-corpora/"],
+      "dependsOnChunks": [],
+      "testCommand": "none (reference)",
+      "status": "reference-only"
+    }
+  ]
+}

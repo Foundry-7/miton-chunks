@@ -1,0 +1,6 @@
+# False positives verified Dec 2026: these are localStorage key names in
+# specimen demo apps ("miton.weekly-brief.v1", "miton.gh-triage.v1"), not credentials.
+reference/specimens/chat-loop-specimen.html:generic-api-key:7676
+reference/specimens/chat-loop-specimen.html:generic-api-key:8252
+reference/specimens/signature-surfaces-specimen.html:generic-api-key:7326
+reference/specimens/signature-surfaces-specimen.html:generic-api-key:7902

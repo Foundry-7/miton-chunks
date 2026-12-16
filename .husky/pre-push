@@ -1,0 +1,31 @@
+#!/bin/sh
+# pre-push hook — local gate suite per ADR-0068 Option A.
+# Runs on every push. Blocks the push if any gate fails.
+# Uses the same node binary as the main pnpm scripts.
+#
+# Git's stdin tuples are forwarded untouched. The runner gates each exact local
+# SHA against its remote base, skips deletion-only refs, and requires a clean
+# tracked worktree. Untracked/ignored files are allowed but non-ignored untracked
+# files remain in the Gitleaks scan. Set MITON_GATE_CONTINUE=1 for full
+# diagnostics after the first failure.
+
+set -eu
+
+HOOK_DIR=$(cd "$(dirname -- "$0")/.." && pwd)
+
+# Git exports repository-local variables to hooks. Cargo's Git command tests
+# deliberately create and commit temporary repositories; inherited GIT_DIR or
+# GIT_INDEX_FILE would redirect those fixtures into this worktree. Keep the
+# hook process isolated before any test subprocess can launch Git.
+for git_local_var in $(git -C "$HOOK_DIR" rev-parse --local-env-vars); do
+  unset "$git_local_var"
+done
+
+cd "$HOOK_DIR"
+# Default: affected-scoped turbo and Signature UI smart-skip.
+# Force the previous full-suite behaviour with MITON_GATE_FULL=1.
+if [ "${MITON_GATE_FULL:-}" = "1" ]; then
+  exec node scripts/gate-suite.mjs --full --pre-push
+else
+  exec node scripts/gate-suite.mjs --affected --pre-push
+fi

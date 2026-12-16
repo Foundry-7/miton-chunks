@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "description": "Owned policy for repository-wide Markdown validation, lifecycle records and generated documentation.",
+  "exclusions": [
+    {
+      "path": "apps/desktop/src-tauri/vendor/libsodium-sys-stable/PATCHES.md",
+      "owner": "Vendored dependency maintainers",
+      "reason": "Upstream libsodium patch notes are not Miton-authored documentation."
+    },
+    {
+      "path": "apps/desktop/src-tauri/vendor/libsodium-sys-stable/README.md",
+      "owner": "Vendored dependency maintainers",
+      "reason": "Upstream libsodium README is not Miton-authored documentation."
+    }
+  ],
+  "externalLinks": {
+    "networkCheck": false,
+    "publicSurfaces": [
+      "README.md",
+      "docs/handbook/",
+      "docs/positioning/",
+      "docs/blog/",
+      "docs/whitepapers/",
+      "apps/site/"
+    ],
+    "privateEvidence": [
+      {
+        "host": "github.com",
+        "pathPattern": "/(?:blob|tree)/",
+        "reason": "Repository source URLs are private evidence, not anonymous public documentation."
+      },
+      {
+        "host": "raw.githubusercontent.com",
+        "reason": "Raw repository content is private evidence unless explicitly published."
+      }
+    ],
+    "apiBases": [
+      {
+        "host": "localhost",
+        "reason": "Local service endpoint."
+      },
+      {
+        "host": "127.0.0.1",
+        "reason": "Local service endpoint."
+      },
+      {
+        "hostPattern": "(^|\\.)api\\.",
+        "reason": "API host."
+      },
+      {
+        "pathPattern": "^/(?:api|v[0-9]+)/",
+        "reason": "API base or versioned endpoint."
+      }
+    ],
+    "publicDocs": [
+      {
+        "host": "docs.github.com",
+        "reason": "Public GitHub documentation."
+      },
+      {
+        "host": "developer.mozilla.org",
+        "reason": "Public web-platform documentation."
+      }
+    ]
+  },
+  "lifecycle": {
+    "roots": [
+      "docs/plans",
+      "docs/audits",
+      "docs/release",
+      "docs/architecture",
+      "docs/testing",
+      "audit"
+    ],
+    "rootFiles": [
+      "DESIGN_AUDIT.md",
+      "docs/system_architecture.md",
+      "docs/active_context.md",
+      "docs/development_trail.md"
+    ],
+    "rootDefaults": {
+      "docs/architecture": {
+        "status": "live",
+        "asOf": "2026-11-30",
+        "executionAuthority": "self"
+      },
+      "docs/testing": {
+        "status": "live",
+        "asOf": "2026-11-30",
+        "executionAuthority": "self"
+      }
+    },
+    "bulkExcludes": [],
+    "defaultExecutionAuthority": "docs/development_trail.md",
+    "classificationDate": "2026-11-26",
+    "maxLiveAgeDays": 120,
+    "checkSupersededCitations": true,
+    "overrides": {
+      "docs/system_architecture.md": {
+        "status": "live",
+        "asOf": "2026-11-30",
+        "executionAuthority": "self"
+      },
+      "docs/active_context.md": {
+        "status": "live",
+        "asOf": "2026-11-30",
+        "executionAuthority": "docs/development_trail.md"
+      },
+      "docs/development_trail.md": {
+        "status": "live",
+        "asOf": "2026-11-30",
+        "executionAuthority": "self"
+      },
+      "docs/plans/2026-08-13-packaged-desktop-reality-audit-and-remediation-programme.md": {
+        "status": "superseded",
+        "asOf": "2026-11-25",
+        "supersededBy": "docs/release/beta-readiness.md",
+        "executionAuthority": "docs/decisions/0357-beta-readiness-contract.md"
+      },
+      "docs/plans/2026-11-20-step-61-p0-p1-p2-plan.md": {
+        "status": "partial",
+        "asOf": "2026-11-25",
+        "executionAuthority": "docs/development_trail.md",
+        "executionAuthorityNote": "Step 62"
+      },
+      "docs/plans/2026-11-23-agent-ui-and-tool-awareness-plan.md": {
+        "status": "partial",
+        "asOf": "2026-11-25",
+        "executionAuthority": "docs/development_trail.md",
+        "executionAuthorityNote": "Step 66"
+      },
+      "docs/plans/2026-11-23-desktop-rust-execution-transfer-plan.md": {
+        "status": "partial",
+        "asOf": "2026-11-25",
+        "executionAuthority": "docs/development_trail.md",
+        "executionAuthorityNote": "Step 65"
+      },
+      "docs/plans/2026-11-23-product-gap-closure.md": {
+        "status": "partial",
+        "asOf": "2026-11-25",
+        "executionAuthority": "docs/development_trail.md",
+        "executionAuthorityNote": "Step 67"
+      },
+      "docs/plans/2026-11-24-chat-prose-and-system-prompt-audit.md": {
+        "status": "partial",
+        "asOf": "2026-11-25",
+        "executionAuthority": "docs/development_trail.md",
+        "executionAuthorityNote": "Step 68"
+      },
+      "docs/plans/2026-11-26-stage-a-release-candidate-plan.md": {
+        "status": "live",
+        "asOf": "2026-11-26",
+        "executionAuthority": "docs/release/beta-readiness.md"
+      },
+      "DESIGN_AUDIT.md": {
+        "status": "historical",
+        "asOf": "2026-07-13"
+      },
+      "audit/continue-here.md": {
+        "status": "historical",
+        "asOf": "2026-08-18"
+      },
+      "audit/coverage.md": {
+        "status": "historical",
+        "asOf": "2026-08-18"
+      },
+      "audit/findings.md": {
+        "status": "historical",
+        "asOf": "2026-08-18"
+      },
+      "audit/map.md": {
+        "status": "historical",
+        "asOf": "2026-08-18"
+      },
+      "audit/rules.md": {
+        "status": "historical",
+        "asOf": "2026-08-18"
+      },
+      "docs/audits/2026-08-01-pre-beta-release-readiness-audit-and-fix-plan.md": {
+        "status": "superseded",
+        "asOf": "2026-11-25",
+        "supersededBy": "docs/decisions/0357-beta-readiness-contract.md",
+        "executionAuthority": "docs/decisions/0357-beta-readiness-contract.md"
+      },
+      "docs/audits/2026-08-07-pre-beta-human-only-residual-handoff.md": {
+        "status": "superseded",
+        "asOf": "2026-11-25",
+        "supersededBy": "docs/release/beta-readiness.md",
+        "executionAuthority": "docs/decisions/0357-beta-readiness-contract.md"
+      },
+      "docs/audits/2026-08-08-deferred-task-audit.md": {
+        "status": "historical",
+        "asOf": "2026-08-08",
+        "executionAuthority": "docs/audits/2026-08-08-deferred-task-backlog-registers.md"
+      },
+      "docs/audits/2026-08-08-deferred-task-backlog-registers.md": {
+        "status": "live",
+        "asOf": "2026-11-26",
+        "executionAuthority": "self"
+      },
+      "docs/audits/2026-07-01-alt-text.md": {
+        "status": "superseded",
+        "supersededBy": "docs/audits/2026-07-20-signature-ui-phase-11.6-closeout-audit.md"
+      },
+      "docs/audits/2026-07-01-tab-order.md": {
+        "status": "superseded",
+        "supersededBy": "docs/audits/2026-07-20-signature-ui-phase-11.7-closeout-audit.md"
+      },
+      "docs/audits/2026-07-01-text-scaling.md": {
+        "status": "superseded",
+        "supersededBy": "docs/audits/2026-07-20-signature-ui-phase-11.5-closeout-audit.md"
+      },
+      "docs/audits/2026-10-29-beta-stress-handover.md": {
+        "status": "superseded",
+        "supersededBy": "docs/plans/2026-08-13-packaged-desktop-reality-audit-and-remediation-programme.md"
+      },
+      "docs/audits/2026-11-03-run76-supersession.md": {
+        "status": "superseded",
+        "supersededBy": "docs/plans/2026-08-13-packaged-desktop-reality-audit-and-remediation-programme.md"
+      },
+      "docs/audits/2026-11-03-run78-supersession.md": {
+        "status": "superseded",
+        "supersededBy": "docs/plans/2026-08-13-packaged-desktop-reality-audit-and-remediation-programme.md"
+      },
+      "docs/audits/2026-11-03-run79-supersession.md": {
+        "status": "superseded",
+        "supersededBy": "docs/plans/2026-08-13-packaged-desktop-reality-audit-and-remediation-programme.md"
+      },
+      "docs/audits/2026-11-03-run80-supersession.md": {
+        "status": "superseded",
+        "supersededBy": "docs/plans/2026-08-13-packaged-desktop-reality-audit-and-remediation-programme.md"
+      },
+      "docs/audits/2026-11-26-stage-a-rc-blocker-verification.md": {
+        "status": "historical",
+        "asOf": "2026-11-26",
+        "executionAuthority": "docs/release/beta-readiness.md"
+      }
+    },
+    "generatedDocuments": [
+      {
+        "path": "docs/reference/ui-signature/miton-end-programme-ui-ux-walkthrough.html",
+        "generator": "scripts/render-end-programme-walkthrough.mjs",
+        "sources": [
+          "docs/reference/ui-signature/walkthrough.manifest.json",
+          "docs/reference/ui-signature/miton-end-programme-ui-ux-walkthrough.template.html"
+        ],
+        "command": "pnpm generate:ui-walkthrough",
+        "check": "pnpm check:ui-walkthrough",
+        "generatedSections": ["full"]
+      },
+      {
+        "path": "docs/audits/2026-09-09-native-capability-audit.md",
+        "generator": "scripts/native-capability-audit.mjs",
+        "sources": [
+          "docs/marketing/feature-catalogue.json",
+          "docs/audits/2026-09-09-native-capability-evidence.json"
+        ],
+        "command": "pnpm audit:capabilities:packet",
+        "generatedSections": ["full"]
+      },
+      {
+        "path": "docs/audits/2026-08-07-latency-report.md",
+        "generator": "scripts/eval/latency.ts",
+        "sources": ["packages/eval-runner/data/latency-corpus.json"],
+        "command": "pnpm eval:latency --report",
+        "generatedSections": ["full"]
+      },
+      {
+        "path": "docs/audits/2026-09-07-eval-report.md",
+        "generator": "packages/eval-runner/src/run.ts",
+        "sources": [
+          "packages/pathfinder/data/eval-messages.json",
+          "packages/forge/data/eval-sessions.json"
+        ],
+        "command": "pnpm eval:run --report",
+        "generatedSections": ["full"]
+      },
+      {
+        "path": "docs/audits/2026-11-25-harness-report.md",
+        "generator": "scripts/eval/harness.ts",
+        "sources": ["packages/eval-runner/data/mixed-harness-corpus.json"],
+        "command": "pnpm eval:harness --report",
+        "generatedSections": ["full"]
+      },
+      {
+        "path": "docs/plans/2026-08-13-packaged-desktop-reality-audit-and-remediation-programme.md",
+        "generator": "scripts/desktop-fitness-register.mjs",
+        "sources": [
+          "docs/audits/2026-08-13-desktop-fitness-register.json",
+          "docs/audits/2026-08-13-desktop-fitness-journal.jsonl"
+        ],
+        "command": "pnpm audit:desktop:checkpoint",
+        "check": "pnpm audit:desktop:status",
+        "generatedSections": ["Live Handoff"]
+      }
+    ]
+  },
+  "packageExamples": [
+    "packages/pathfinder/README.md",
+    "packages/tools/README.md",
+    "packages/subagent/README.md",
+    "packages/shared/README.md"
+  ],
+  "spellingScope": [
+    "scripts/docs/README.md",
+    "scripts/docs-policy.json",
+    "scripts/lib/docs-markdown.mjs",
+    "scripts/lint-docs-links.mjs",
+    "scripts/lint-doc-lifecycle.mjs",
+    "scripts/lint-doc-examples.mjs",
+    "scripts/lint-docs-spelling.mjs",
+    "scripts/check-docs-format.mjs",
+    "scripts/generate-pre-beta-doc-counts.mjs",
+    "scripts/docs-markdown.test.mjs",
+    "scripts/lint-doc-lifecycle.test.mjs",
+    "scripts/lint-doc-examples.test.mjs",
+    "scripts/check-docs-format.test.mjs",
+    "scripts/lint-docs-spelling.test.mjs",
+    "scripts/generate-pre-beta-doc-counts.test.mjs",
+    "docs/documentation-lifecycle.json",
+    "MITON.md",
+    "AGENTS.md",
+    "docs/active_context.md",
+    "docs/release/beta-readiness.md",
+    "docs/decisions/0357-beta-readiness-contract.md"
+  ]
+}

@@ -1,0 +1,18 @@
+Provenance and trademark note
+=============================
+
+The chunks in this repository were extracted in December 2026 from a
+private codebase and are offered under the MIT licence in LICENSE by
+the copyright holder named there. That offer covers only what is in
+this repository; it does not licence the rest of that private codebase.
+
+The repository name is a provenance label only. No trademark rights
+are granted by this repository, and nothing here implies endorsement
+of any reuse. Documents under `provenance/` folders are verbatim
+historical excerpts from that private codebase, included as design
+record; internal references in them may not resolve.
+
+Some chunks are snapshots of code that talks to live services or file
+formats that continue to change (see each chunk README for its date
+and assumptions). Treat them as starting points to adapt, not as
+maintained libraries.

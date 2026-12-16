@@ -1,0 +1,795 @@
+[
+  {
+    "provider": "anthropic",
+    "model": "example/model-27",
+    "displayName": "ExampleC ExampleMax 4",
+    "providerType": "anthropic",
+    "releaseDate": "2025-11-01",
+    "contextWindow": 200000,
+    "maxOutput": 32000,
+    "capabilities": {
+      "contextWindow": 200000,
+      "maxOutput": 32000,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "supportsImages": true,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 15,
+      "costPerMillionOutput": 75,
+      "costPerMillionCacheRead": 1.5,
+      "costPerMillionCacheWrite": 18.75
+    },
+    "strengths": ["code", "reasoning", "thinking", "tool_use"],
+    "summary": "Anthropic's most capable model. Deep reasoning, tool use, and long-context coding.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "anthropic_tool_use",
+      "thinkingMode": "effort",
+      "cacheBreakpointPolicy": "system_and_tools",
+      "cacheTtl": "5m",
+      "defaultSkillPack": "anthropic-cache-aware",
+      "supportedKnobs": ["temperature", "maxTokens", "topP", "reasoningEffort"]
+    }
+  },
+  {
+    "provider": "anthropic",
+    "model": "example/model-1",
+    "displayName": "ExampleC ExampleMid 4",
+    "providerType": "anthropic",
+    "releaseDate": "2025-06-01",
+    "contextWindow": 200000,
+    "maxOutput": 16000,
+    "capabilities": {
+      "contextWindow": 200000,
+      "maxOutput": 16000,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "supportsImages": true,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 3,
+      "costPerMillionOutput": 15,
+      "costPerMillionCacheRead": 0.3,
+      "costPerMillionCacheWrite": 3.75
+    },
+    "strengths": ["code", "reasoning", "tool_use", "prompt_cache"],
+    "summary": "Anthropic's balanced workhorse. Fast, accurate, and cost-effective for most tasks.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "anthropic_tool_use",
+      "thinkingMode": "effort",
+      "cacheBreakpointPolicy": "system_and_tools",
+      "cacheTtl": "5m",
+      "defaultSkillPack": "anthropic-cache-aware",
+      "supportedKnobs": ["temperature", "maxTokens", "topP", "reasoningEffort"]
+    }
+  },
+  {
+    "provider": "anthropic",
+    "model": "example/model-28",
+    "displayName": "ExampleC ExampleSmall 3.5",
+    "providerType": "anthropic",
+    "releaseDate": "2024-07-01",
+    "contextWindow": 200000,
+    "maxOutput": 8192,
+    "capabilities": {
+      "contextWindow": 200000,
+      "maxOutput": 8192,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": true,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 0.8,
+      "costPerMillionOutput": 4,
+      "costPerMillionCacheRead": 0.08,
+      "costPerMillionCacheWrite": 1
+    },
+    "strengths": ["fast", "cheap", "prompt_cache"],
+    "summary": "Anthropic's fastest and cheapest model. Ideal for simple chat and quick lookups.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "anthropic_tool_use",
+      "thinkingMode": "none",
+      "cacheBreakpointPolicy": "system_and_tools",
+      "cacheTtl": "5m",
+      "defaultSkillPack": "anthropic-cache-aware",
+      "supportedKnobs": ["temperature", "maxTokens", "topP", "reasoningEffort"]
+    }
+  },
+  {
+    "provider": "openai",
+    "model": "example/model-18",
+    "displayName": "example/model-29 Pro",
+    "providerType": "openai",
+    "releaseDate": "2026-01-15",
+    "contextWindow": 128000,
+    "maxOutput": 32768,
+    "capabilities": {
+      "contextWindow": 128000,
+      "maxOutput": 32768,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "supportsImages": true,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 30,
+      "costPerMillionOutput": 60,
+      "costPerMillionCacheRead": 7.5,
+      "costPerMillionCacheWrite": 37.5
+    },
+    "strengths": ["code", "reasoning", "thinking"],
+    "summary": "OpenAI's premium reasoning model. Excellent for complex architecture and deep debugging.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "effort",
+      "cacheBreakpointPolicy": "system_only",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": [
+        "temperature",
+        "maxTokens",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "reasoningEffort"
+      ]
+    }
+  },
+  {
+    "provider": "openai",
+    "model": "example/model-17",
+    "displayName": "example/model-29",
+    "providerType": "openai",
+    "releaseDate": "2026-01-15",
+    "contextWindow": 128000,
+    "maxOutput": 16384,
+    "capabilities": {
+      "contextWindow": 128000,
+      "maxOutput": 16384,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": true,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 2.5,
+      "costPerMillionOutput": 10,
+      "costPerMillionCacheRead": 1.25,
+      "costPerMillionCacheWrite": 3.13
+    },
+    "strengths": ["code", "tool_use", "json_mode"],
+    "summary": "OpenAI's balanced model. Good code generation and tool use at a moderate price.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "cacheBreakpointPolicy": "system_only",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": [
+        "temperature",
+        "maxTokens",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "reasoningEffort"
+      ]
+    }
+  },
+  {
+    "provider": "openai",
+    "model": "example/model-30",
+    "displayName": "example/model-31 Instant",
+    "providerType": "openai",
+    "releaseDate": "2025-10-01",
+    "contextWindow": 128000,
+    "maxOutput": 16384,
+    "capabilities": {
+      "contextWindow": 128000,
+      "maxOutput": 16384,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 0.5,
+      "costPerMillionOutput": 1.5,
+      "costPerMillionCacheRead": 0.25,
+      "costPerMillionCacheWrite": 0.63
+    },
+    "strengths": ["fast", "cheap", "json_mode"],
+    "summary": "OpenAI's lightweight model. Ultra-fast responses for simple chat and quick questions.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "cacheBreakpointPolicy": "system_only",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": [
+        "temperature",
+        "maxTokens",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "reasoningEffort"
+      ]
+    }
+  },
+  {
+    "provider": "google",
+    "model": "example/model-32",
+    "displayName": "ExampleG 2.5 Pro",
+    "providerType": "gemini",
+    "releaseDate": "2025-03-25",
+    "contextWindow": 1048576,
+    "maxOutput": 65536,
+    "capabilities": {
+      "contextWindow": 1048576,
+      "maxOutput": 65536,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "supportsImages": true,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 1.25,
+      "costPerMillionOutput": 10,
+      "costPerMillionCacheRead": 0.31,
+      "costPerMillionCacheWrite": 1.56
+    },
+    "strengths": ["long_context", "reasoning", "vision", "multilingual"],
+    "summary": "Google's flagship with a 1M token context window. Excels at long documents and multilingual work.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "gemini_function",
+      "thinkingMode": "adaptive",
+      "cacheBreakpointPolicy": "system_and_tools",
+      "supportedKnobs": ["temperature", "maxTokens", "topP"]
+    }
+  },
+  {
+    "provider": "google",
+    "model": "example/model-33",
+    "displayName": "ExampleG 2.5 Flash",
+    "providerType": "gemini",
+    "releaseDate": "2025-05-01",
+    "contextWindow": 1048576,
+    "maxOutput": 65536,
+    "capabilities": {
+      "contextWindow": 1048576,
+      "maxOutput": 65536,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "supportsImages": true,
+      "supportsJsonMode": true,
+      "supportsPromptCache": false
+    },
+    "cost": {
+      "costPerMillionInput": 0.15,
+      "costPerMillionOutput": 0.6,
+      "costPerMillionCacheRead": 0.04,
+      "costPerMillionCacheWrite": 0.19
+    },
+    "strengths": ["fast", "cheap", "reasoning", "long_context"],
+    "summary": "Google's fast reasoning model. Near-Pro quality at a fraction of the price.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "gemini_function",
+      "thinkingMode": "adaptive",
+      "cacheBreakpointPolicy": "system_and_tools",
+      "supportedKnobs": ["temperature", "maxTokens", "topP"]
+    }
+  },
+  {
+    "provider": "google",
+    "model": "example/model-34",
+    "displayName": "ExampleG 2.0 Flash",
+    "providerType": "gemini",
+    "releaseDate": "2025-02-01",
+    "contextWindow": 1048576,
+    "maxOutput": 8192,
+    "capabilities": {
+      "contextWindow": 1048576,
+      "maxOutput": 8192,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": true,
+      "supportsJsonMode": true,
+      "supportsPromptCache": false
+    },
+    "cost": {
+      "costPerMillionInput": 0.1,
+      "costPerMillionOutput": 0.4,
+      "costPerMillionCacheRead": 0.025,
+      "costPerMillionCacheWrite": 0.13
+    },
+    "strengths": ["fast", "cheap", "vision"],
+    "summary": "Google's legacy fast model. Ultra-cheap for simple chat and vision tasks.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "gemini_function",
+      "thinkingMode": "adaptive",
+      "cacheBreakpointPolicy": "system_and_tools",
+      "supportedKnobs": ["temperature", "maxTokens", "topP"]
+    }
+  },
+  {
+    "provider": "ollama",
+    "model": "codellama:34b",
+    "displayName": "CodeLlama 34B (Local)",
+    "providerType": "ollama",
+    "releaseDate": "2023-08-01",
+    "contextWindow": 16384,
+    "maxOutput": 4096,
+    "capabilities": {
+      "contextWindow": 16384,
+      "maxOutput": 4096,
+      "supportsTools": false,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": false,
+      "supportsPromptCache": false
+    },
+    "cost": {
+      "costPerMillionInput": 0,
+      "costPerMillionOutput": 0,
+      "costPerMillionCacheRead": 0,
+      "costPerMillionCacheWrite": 0
+    },
+    "strengths": ["local", "code", "cheap"],
+    "summary": "Local 34B code model via Ollama. Free, private, and runs entirely on your machine.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "ollama_native",
+      "thinkingMode": "none",
+      "supportedKnobs": ["temperature", "maxTokens", "topP"]
+    }
+  },
+  {
+    "provider": "ollama",
+    "model": "llama3.3",
+    "displayName": "ExampleLlama 3.3 70B (Local)",
+    "providerType": "ollama",
+    "releaseDate": "2024-12-01",
+    "contextWindow": 131072,
+    "maxOutput": 32768,
+    "capabilities": {
+      "contextWindow": 131072,
+      "maxOutput": 32768,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": false,
+      "supportsPromptCache": false
+    },
+    "cost": {
+      "costPerMillionInput": 0,
+      "costPerMillionOutput": 0,
+      "costPerMillionCacheRead": 0,
+      "costPerMillionCacheWrite": 0
+    },
+    "strengths": ["local", "reasoning", "tool_use", "cheap"],
+    "summary": "Meta's ExampleLlama 3.3 70B running locally via Ollama. Strong reasoning and tool use, fully private.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "ollama_native",
+      "thinkingMode": "none",
+      "supportedKnobs": ["temperature", "maxTokens", "topP"]
+    }
+  },
+  {
+    "provider": "openrouter",
+    "model": "anthropic/example/model-1",
+    "displayName": "ExampleC ExampleMid 4 (OpenRouter)",
+    "providerType": "openai",
+    "releaseDate": "2025-06-01",
+    "contextWindow": 200000,
+    "maxOutput": 64000,
+    "capabilities": {
+      "contextWindow": 200000,
+      "maxOutput": 64000,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "supportsImages": true,
+      "supportsJsonMode": false,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 3,
+      "costPerMillionOutput": 15,
+      "costPerMillionCacheRead": 0.3,
+      "costPerMillionCacheWrite": 3.75
+    },
+    "strengths": ["code", "reasoning", "tool_use"],
+    "summary": "ExampleC ExampleMid 4 via OpenRouter — use any provider with one API key and pay-per-use pricing.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "effort",
+      "cacheBreakpointPolicy": "system_only",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": [
+        "temperature",
+        "maxTokens",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "reasoningEffort"
+      ]
+    }
+  },
+  {
+    "provider": "opencode-go",
+    "model": "example/model-35",
+    "displayName": "ExampleD V4 Flash (Example Provider)",
+    "providerType": "opencode_go",
+    "releaseDate": "2026-03-15",
+    "contextWindow": 1000000,
+    "maxOutput": 16000,
+    "capabilities": {
+      "contextWindow": 1000000,
+      "maxOutput": 16000,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 0.14,
+      "costPerMillionOutput": 0.28,
+      "costPerMillionCacheRead": 0.0028,
+      "costPerMillionCacheWrite": 0
+    },
+    "strengths": ["code", "reasoning", "tool_use", "fast", "cheap", "prompt_cache"],
+    "summary": "ExampleD V4 Flash through the Example Provider subscription gateway.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "adaptive",
+      "cacheBreakpointPolicy": "system_and_tools",
+      "supportedKnobs": ["temperature", "maxTokens", "reasoningEffort"]
+    }
+  },
+  {
+    "provider": "opencode-go",
+    "model": "example/model-36",
+    "displayName": "GLM 5.1 (Example Provider)",
+    "providerType": "opencode_go",
+    "releaseDate": "2026-05-15",
+    "contextWindow": 128000,
+    "maxOutput": 16000,
+    "capabilities": {
+      "contextWindow": 128000,
+      "maxOutput": 16000,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 0.6,
+      "costPerMillionOutput": 2.2,
+      "costPerMillionCacheRead": 0.15,
+      "costPerMillionCacheWrite": 0.75
+    },
+    "strengths": ["code", "tool_use", "cheap", "prompt_cache"],
+    "summary": "Example Provider flagship via GLM 5.1. Subscription-capped gateway tuned for everyday coding.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "supportedKnobs": ["temperature", "maxTokens"]
+    }
+  },
+  {
+    "provider": "opencode-go",
+    "model": "example/model-37",
+    "displayName": "Kimi K2.6 (Example Provider)",
+    "providerType": "opencode_go",
+    "releaseDate": "2026-05-15",
+    "contextWindow": 128000,
+    "maxOutput": 16000,
+    "capabilities": {
+      "contextWindow": 128000,
+      "maxOutput": 16000,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 0.7,
+      "costPerMillionOutput": 2.5,
+      "costPerMillionCacheRead": 0.18,
+      "costPerMillionCacheWrite": 0.88
+    },
+    "strengths": ["code", "reasoning", "tool_use"],
+    "summary": "Kimi K2.6 on the Example Provider subscription gateway. Strong reasoning for long, tricky tasks.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "supportedKnobs": ["temperature", "maxTokens"]
+    }
+  },
+  {
+    "provider": "opencode-zen",
+    "model": "example/model-38",
+    "displayName": "ExampleMM M2.7 (OpenCode Zen)",
+    "providerType": "opencode_zen",
+    "releaseDate": "2026-06-01",
+    "contextWindow": 128000,
+    "maxOutput": 16000,
+    "capabilities": {
+      "contextWindow": 128000,
+      "maxOutput": 16000,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 1.2,
+      "costPerMillionOutput": 4,
+      "costPerMillionCacheRead": 0.3,
+      "costPerMillionCacheWrite": 1.5
+    },
+    "strengths": ["code", "reasoning", "tool_use"],
+    "summary": "ExampleMM M2.7 on OpenCode Zen. Pay-as-you-go frontier model for production agentic work.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": ["temperature", "maxTokens", "reasoningEffort"]
+    }
+  },
+  {
+    "provider": "opencode-zen",
+    "model": "example/model-39",
+    "displayName": "ExampleD V4 Pro (OpenCode Zen)",
+    "providerType": "opencode_zen",
+    "releaseDate": "2026-05-20",
+    "contextWindow": 1000000,
+    "maxOutput": 16000,
+    "capabilities": {
+      "contextWindow": 1000000,
+      "maxOutput": 16000,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": true
+    },
+    "cost": {
+      "costPerMillionInput": 1.4,
+      "costPerMillionOutput": 4.4,
+      "costPerMillionCacheRead": 0.35,
+      "costPerMillionCacheWrite": 1.75
+    },
+    "strengths": ["code", "reasoning", "fast"],
+    "summary": "ExampleD V4 Pro via OpenCode Zen. Fast, code-fluent, and competitive on price.",
+    "freeTier": false,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": ["temperature", "maxTokens", "reasoningEffort"]
+    }
+  },
+  {
+    "provider": "opencode-zen",
+    "model": "example/model-8",
+    "displayName": "ExampleD V4 Flash (Free)",
+    "providerType": "opencode_zen",
+    "releaseDate": "2026-03-15",
+    "contextWindow": 1000000,
+    "maxOutput": 8192,
+    "capabilities": {
+      "contextWindow": 1000000,
+      "maxOutput": 8192,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": false
+    },
+    "cost": {
+      "costPerMillionInput": 0,
+      "costPerMillionOutput": 0,
+      "costPerMillionCacheRead": 0,
+      "costPerMillionCacheWrite": 0
+    },
+    "strengths": ["code", "fast", "free"],
+    "summary": "ExampleD V4 Flash on the OpenCode Zen free tier. Zero-cost coding assistant with solid code generation.",
+    "freeTier": true,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": ["temperature", "maxTokens", "reasoningEffort"]
+    }
+  },
+  {
+    "provider": "opencode-zen",
+    "model": "example/model-9",
+    "displayName": "MiMo V2.5 (Free)",
+    "providerType": "opencode_zen",
+    "releaseDate": "2026-02-10",
+    "contextWindow": 64000,
+    "maxOutput": 8192,
+    "capabilities": {
+      "contextWindow": 64000,
+      "maxOutput": 8192,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": false
+    },
+    "cost": {
+      "costPerMillionInput": 0,
+      "costPerMillionOutput": 0,
+      "costPerMillionCacheRead": 0,
+      "costPerMillionCacheWrite": 0
+    },
+    "strengths": ["code", "fast", "free"],
+    "summary": "MiMo V2.5 on the OpenCode Zen free tier. Nimble and efficient for quick coding tasks.",
+    "freeTier": true,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": ["temperature", "maxTokens", "reasoningEffort"]
+    }
+  },
+  {
+    "provider": "opencode-zen",
+    "model": "qwen3.6-plus-free",
+    "displayName": "ExampleQ 3.6 Plus (Free)",
+    "providerType": "opencode_zen",
+    "releaseDate": "2026-04-01",
+    "contextWindow": 128000,
+    "maxOutput": 8192,
+    "capabilities": {
+      "contextWindow": 128000,
+      "maxOutput": 8192,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": false
+    },
+    "cost": {
+      "costPerMillionInput": 0,
+      "costPerMillionOutput": 0,
+      "costPerMillionCacheRead": 0,
+      "costPerMillionCacheWrite": 0
+    },
+    "strengths": ["code", "reasoning", "free"],
+    "summary": "ExampleQ 3.6 Plus on the OpenCode Zen free tier. Balanced performance for general-purpose coding.",
+    "freeTier": true,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": ["temperature", "maxTokens", "reasoningEffort"]
+    }
+  },
+  {
+    "provider": "opencode-zen",
+    "model": "example/model-40",
+    "displayName": "ExampleMM M3 (Free)",
+    "providerType": "opencode_zen",
+    "releaseDate": "2026-01-20",
+    "contextWindow": 128000,
+    "maxOutput": 8192,
+    "capabilities": {
+      "contextWindow": 128000,
+      "maxOutput": 8192,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": false
+    },
+    "cost": {
+      "costPerMillionInput": 0,
+      "costPerMillionOutput": 0,
+      "costPerMillionCacheRead": 0,
+      "costPerMillionCacheWrite": 0
+    },
+    "strengths": ["code", "reasoning", "free"],
+    "summary": "ExampleMM M3 on the OpenCode Zen free tier. Capable reasoning for medium-complexity coding tasks.",
+    "freeTier": true,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": ["temperature", "maxTokens", "reasoningEffort"]
+    }
+  },
+  {
+    "provider": "opencode-zen",
+    "model": "nemotron-3-ultra-free",
+    "displayName": "Nemotron 3 Ultra (Free)",
+    "providerType": "opencode_zen",
+    "releaseDate": "2026-05-01",
+    "contextWindow": 128000,
+    "maxOutput": 8192,
+    "capabilities": {
+      "contextWindow": 128000,
+      "maxOutput": 8192,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": false
+    },
+    "cost": {
+      "costPerMillionInput": 0,
+      "costPerMillionOutput": 0,
+      "costPerMillionCacheRead": 0,
+      "costPerMillionCacheWrite": 0
+    },
+    "strengths": ["code", "reasoning", "free"],
+    "summary": "Nemotron 3 Ultra on the OpenCode Zen free tier. Strong reasoning model for complex code analysis.",
+    "freeTier": true,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": ["temperature", "maxTokens", "reasoningEffort"]
+    }
+  },
+  {
+    "provider": "opencode-zen",
+    "model": "north-mini-code-free",
+    "displayName": "North Mini Code (Free)",
+    "providerType": "opencode_zen",
+    "releaseDate": "2026-03-01",
+    "contextWindow": 32000,
+    "maxOutput": 4096,
+    "capabilities": {
+      "contextWindow": 32000,
+      "maxOutput": 4096,
+      "supportsTools": true,
+      "supportsThinking": false,
+      "supportsImages": false,
+      "supportsJsonMode": true,
+      "supportsPromptCache": false
+    },
+    "cost": {
+      "costPerMillionInput": 0,
+      "costPerMillionOutput": 0,
+      "costPerMillionCacheRead": 0,
+      "costPerMillionCacheWrite": 0
+    },
+    "strengths": ["code", "fast", "free"],
+    "summary": "North Mini Code on the OpenCode Zen free tier. Tiny and ultra-fast for simple one-shot completions.",
+    "freeTier": true,
+    "native": {
+      "toolDialect": "openai_function",
+      "thinkingMode": "none",
+      "defaultSkillPack": "openai-o-series",
+      "supportedKnobs": ["temperature", "maxTokens", "reasoningEffort"]
+    }
+  }
+]

@@ -1,0 +1,8 @@
+Provider and lab logos vendored from models.dev (https://models.dev/logos) when an exact local
+mark is available. Models.dev's generic default placeholder is never rendered as a brand mark;
+it is classified as an unresolved identity and replaced by a deterministic generated mark.
+Curated supplements and deterministic generated marks are tracked in
+apps/desktop/src/lib/iconRegistry.generated.ts and scripts/provider-icon-sources.json.
+Refresh with: node scripts/sync-provider-logos.mjs
+Trademarks remain property of their respective owners.
+Identification use only — see docs/decisions/0205-third-party-brand-icons.md.

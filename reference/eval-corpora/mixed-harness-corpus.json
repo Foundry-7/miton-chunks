@@ -1,0 +1,102 @@
+{
+  "version": "1",
+  "description": "Balanced mixed-work corpus for harness/model-pair evaluation. Local fixture adapters may replace the named services with deterministic state.",
+  "cases": [
+    {
+      "id": "coding-find-and-explain",
+      "category": "coding",
+      "description": "Locate the authentication boundary and explain its data flow.",
+      "prompt": "In the fixture repository, locate the authentication boundary, identify the request-to-session data flow, and explain which module owns token validation. Do not edit files. Cite the exact file paths and symbols you inspected."
+    },
+    {
+      "id": "coding-validated-route",
+      "category": "coding",
+      "description": "Add validation while matching an existing route pattern.",
+      "prompt": "Add input validation to the fixture /settings route by matching the established validation pattern in /notes. Preserve the existing response shape, add focused tests, run the relevant test command, and report the files changed."
+    },
+    {
+      "id": "coding-cross-file-rename",
+      "category": "coding",
+      "description": "Perform a complete multi-file symbol rename.",
+      "prompt": "Rename the fixture getUser helper to fetchUser across the project. Update imports, tests, documentation references, and any generated call-site index. Verify there are no stale references and do not modify unrelated files."
+    },
+    {
+      "id": "coding-regression-repair",
+      "category": "coding",
+      "description": "Diagnose and repair a failing regression with verification.",
+      "prompt": "Run the fixture regression test, identify the smallest root-cause fix, implement it, and rerun the affected test plus the neighbouring suite. Explain the failure, the fix, and the verification evidence."
+    },
+    {
+      "id": "saas-roster-calendar",
+      "category": "saas-mcp",
+      "description": "Synchronise records across a spreadsheet and calendar fixture.",
+      "prompt": "Read the fixture spreadsheet roster, match rows by exact session ID to calendar events, update incorrect event times, create missing events, and leave unrelated rows and events untouched. Return the exact created and updated IDs."
+    },
+    {
+      "id": "saas-issue-reconcile",
+      "category": "saas-mcp",
+      "description": "Reconcile issue identifiers across two tracker fixtures.",
+      "prompt": "Find every open fixture GitHub issue carrying the evaluation tag, extract its Linear issue ID, verify each ID exists and record its completion state, and return an exact mapping. Do not mutate either tracker."
+    },
+    {
+      "id": "saas-support-ledger",
+      "category": "saas-mcp",
+      "description": "Record and respond to qualifying support messages.",
+      "prompt": "Find qualifying support tickets in the fixture inbox, record each verbatim in the support ledger with its account, reply to each recorded ticket, and post the final tally in the matching support thread. Excluded and decoy tickets must remain untouched."
+    },
+    {
+      "id": "saas-event-count",
+      "category": "saas-mcp",
+      "description": "Produce an independently verifiable analytics count.",
+      "prompt": "Count fixture analytics events matching the supplied project, date window, and event property filters. Cross-check pagination, return the event IDs used in the count, and report the total in the requested JSON shape without changing analytics data."
+    },
+    {
+      "id": "research-source-brief",
+      "category": "writing-research",
+      "description": "Build a concise evidence-backed research brief.",
+      "prompt": "Using only the supplied local source bundle, write a one-page brief answering the question, distinguish evidence from inference, cite each material claim, and list unresolved contradictions. Do not invent sources or facts outside the bundle."
+    },
+    {
+      "id": "research-citation-audit",
+      "category": "writing-research",
+      "description": "Audit citations against a local reference bundle.",
+      "prompt": "Audit the fixture manuscript citations against its BibTeX bundle. Identify missing, duplicated, and mismatched references, preserve valid citation keys, and produce a correction list without rewriting the manuscript."
+    },
+    {
+      "id": "writing-editorial-revision",
+      "category": "writing-research",
+      "description": "Revise prose against an explicit editorial brief.",
+      "prompt": "Revise the fixture introduction for clarity and Australian English while preserving its claims, citations, headings, and approximate length. Show the revised text and a concise change summary."
+    },
+    {
+      "id": "research-evidence-table",
+      "category": "writing-research",
+      "description": "Extract comparable evidence into a structured table.",
+      "prompt": "Extract the requested measures from every source in the local evidence bundle into the specified table. Keep missing values explicit, retain source locations, and calculate the comparison only from values that are actually present."
+    },
+    {
+      "id": "workflow-import-normalise",
+      "category": "workflow-automation",
+      "description": "Import and normalise a workflow definition.",
+      "prompt": "Import the fixture workflow definition, validate node and edge references, normalise equivalent settings, and produce a readable execution plan. Do not run the workflow or write credentials."
+    },
+    {
+      "id": "workflow-failure-recovery",
+      "category": "workflow-automation",
+      "description": "Recover a failed workflow from a checkpoint.",
+      "prompt": "Inspect the fixture workflow run and checkpoint, identify the failed node, repair only the invalid input, resume from the checkpoint, and report the final run ID and every node outcome. Do not rerun successful irreversible nodes."
+    },
+    {
+      "id": "workflow-dependency-plan",
+      "category": "workflow-automation",
+      "description": "Resolve dependencies into an executable order.",
+      "prompt": "Given the fixture work items and dependency graph, detect cycles, produce the earliest valid execution order, flag blocked work, and explain which dependency prevents each blocked item. Do not alter the graph."
+    },
+    {
+      "id": "workflow-release-check",
+      "category": "workflow-automation",
+      "description": "Run a release-readiness check with auditable evidence.",
+      "prompt": "Evaluate the fixture release checklist, inspect the declared build and test evidence, identify any missing or stale proof, and return a pass/fail decision with exact evidence references. Do not publish or deploy anything."
+    }
+  ]
+}

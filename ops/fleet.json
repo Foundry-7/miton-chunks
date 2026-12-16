@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "github": {
+    "org": "example",
+    "repos": ["example/repo"]
+  },
+  "origins": [],
+  "releases": {
+    "bucket": "example-releases",
+    "host": "releases.example.com",
+    "channels": ["beta", "stable"]
+  }
+}

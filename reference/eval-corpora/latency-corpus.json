@@ -1,0 +1,93 @@
+{
+  "version": "2",
+  "cases": [
+    {
+      "id": "explain-cache-plan",
+      "category": "explain",
+      "prompt": "Explain how stable/volatile prompt splitting and Anthropic cache breakpoints work in @apps/desktop/src-tauri/src/execution_kernel/cache_plan.rs",
+      "targetFiles": ["apps/desktop/src-tauri/src/execution_kernel/cache_plan.rs"],
+      "acceptance": {
+        "mustContainAny": ["cache_control", "ephemeral", "breakpoint", "stable", "volatile"],
+        "minTokens": 12
+      }
+    },
+    {
+      "id": "explain-truncation",
+      "category": "explain",
+      "prompt": "Explain how per-tool output truncation preserves head and tail bytes in @apps/desktop/src-tauri/src/execution_kernel/context_hygiene.rs",
+      "targetFiles": ["apps/desktop/src-tauri/src/execution_kernel/context_hygiene.rs"],
+      "acceptance": {
+        "mustContainAny": ["head", "tail", "truncate", "max_bytes", "max_lines"],
+        "minTokens": 12
+      }
+    },
+    {
+      "id": "inspect-reasoning-ladder",
+      "category": "inspect",
+      "prompt": "Inspect @packages/shared/src/providers.ts and explain how nearestCanonicalEffort resolves non-canonical reasoning effort levels",
+      "targetFiles": ["packages/shared/src/providers.ts"],
+      "acceptance": {
+        "mustContainAny": [
+          "REASONING_EFFORT_ORDER",
+          "nearestCanonicalEffort",
+          "canonical",
+          "ladder"
+        ],
+        "minTokens": 12
+      }
+    },
+    {
+      "id": "search-styx-policy",
+      "category": "search",
+      "prompt": "Find where compose_styx_policy is defined in @apps/desktop/src-tauri/src/policy/styx.rs and list the execution modes it supports",
+      "targetFiles": ["apps/desktop/src-tauri/src/policy/styx.rs"],
+      "acceptance": {
+        "mustContainAny": ["chat", "plan", "confirm", "autoedit", "fullaccess"],
+        "minTokens": 10
+      }
+    },
+    {
+      "id": "debug-tool-repair",
+      "category": "debug",
+      "prompt": "Inspect repair_unpaired_tool_calls in @apps/desktop/src-tauri/src/execution_kernel/provider.rs and explain how orphaned tool calls are repaired",
+      "targetFiles": ["apps/desktop/src-tauri/src/execution_kernel/provider.rs"],
+      "acceptance": {
+        "mustContainAny": ["CANCELLED_TOOL_CONTENT", "cancelled", "orphan", "ToolResult"],
+        "minTokens": 12
+      }
+    },
+    {
+      "id": "multi-file-cache-mirror",
+      "category": "inspect",
+      "prompt": "Compare the cache breakpoint planning in @packages/forge/src/caching.ts and @apps/desktop/src-tauri/src/execution_kernel/cache_plan.rs and verify they use the same minimum cacheable token floor",
+      "targetFiles": [
+        "packages/forge/src/caching.ts",
+        "apps/desktop/src-tauri/src/execution_kernel/cache_plan.rs"
+      ],
+      "acceptance": {
+        "mustContainAny": ["1024", "1,024", "cache", "breakpoint"],
+        "minTokens": 12
+      }
+    },
+    {
+      "id": "refactor-winner-selector",
+      "category": "edit",
+      "prompt": "Inspect decideWinner in @packages/eval-runner/src/latency/index.ts and explain how errored or unaccepted runs are handled",
+      "targetFiles": ["packages/eval-runner/src/latency/index.ts"],
+      "acceptance": {
+        "mustContainAny": ["error", "tie", "miton", "opencode"],
+        "minTokens": 12
+      }
+    },
+    {
+      "id": "audit-aegis-egress",
+      "category": "inspect",
+      "prompt": "Read @apps/desktop/src-tauri/src/policy/aegis_egress.rs and summarise how redact_json_for_egress protects sensitive values while preserving project roots",
+      "targetFiles": ["apps/desktop/src-tauri/src/policy/aegis_egress.rs"],
+      "acceptance": {
+        "mustContainAny": ["redact", "preserved", "egress", "injection"],
+        "minTokens": 12
+      }
+    }
+  ]
+}

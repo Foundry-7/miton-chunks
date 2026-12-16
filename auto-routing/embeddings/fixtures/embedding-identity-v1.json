@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "defaultModel": "nomic-embed-text",
+  "defaultOptions": {},
+  "cases": [
+    {
+      "name": "canonical identity",
+      "input": {
+        "model": "nomic-embed-text",
+        "revision": "sha256:abc123",
+        "endpoint": "HTTP://LOCALHOST:11434/",
+        "deployment": "ollama/0.12.0",
+        "dimension": 768,
+        "options": { "truncate": true, "keep_alive": "5m" }
+      },
+      "expectedKey": "{\"version\":1,\"model\":\"nomic-embed-text\",\"revision\":\"sha256:abc123\",\"endpoint\":\"http://localhost:11434\",\"deployment\":\"ollama/0.12.0\",\"dimension\":768,\"options\":{\"keep_alive\":\"5m\",\"truncate\":true}}"
+    },
+    {
+      "name": "same dimension different model",
+      "input": {
+        "model": "another-embedder",
+        "revision": "sha256:abc123",
+        "endpoint": "http://localhost:11434",
+        "deployment": "ollama/0.12.0",
+        "dimension": 768,
+        "options": { "keep_alive": "5m", "truncate": true }
+      },
+      "expectedKey": "{\"version\":1,\"model\":\"another-embedder\",\"revision\":\"sha256:abc123\",\"endpoint\":\"http://localhost:11434\",\"deployment\":\"ollama/0.12.0\",\"dimension\":768,\"options\":{\"keep_alive\":\"5m\",\"truncate\":true}}"
+    },
+    {
+      "name": "same model different digest",
+      "input": {
+        "model": "nomic-embed-text",
+        "revision": "sha256:def456",
+        "endpoint": "http://localhost:11434",
+        "deployment": "ollama/0.12.0",
+        "dimension": 768,
+        "options": { "keep_alive": "5m", "truncate": true }
+      },
+      "expectedKey": "{\"version\":1,\"model\":\"nomic-embed-text\",\"revision\":\"sha256:def456\",\"endpoint\":\"http://localhost:11434\",\"deployment\":\"ollama/0.12.0\",\"dimension\":768,\"options\":{\"keep_alive\":\"5m\",\"truncate\":true}}"
+    },
+    {
+      "name": "same model different daemon",
+      "input": {
+        "model": "nomic-embed-text",
+        "revision": "sha256:abc123",
+        "endpoint": "http://localhost:11434",
+        "deployment": "ollama/0.13.0",
+        "dimension": 768,
+        "options": { "keep_alive": "5m", "truncate": true }
+      },
+      "expectedKey": "{\"version\":1,\"model\":\"nomic-embed-text\",\"revision\":\"sha256:abc123\",\"endpoint\":\"http://localhost:11434\",\"deployment\":\"ollama/0.13.0\",\"dimension\":768,\"options\":{\"keep_alive\":\"5m\",\"truncate\":true}}"
+    },
+    {
+      "name": "same model different options",
+      "input": {
+        "model": "nomic-embed-text",
+        "revision": "sha256:abc123",
+        "endpoint": "http://localhost:11434",
+        "deployment": "ollama/0.12.0",
+        "dimension": 768,
+        "options": { "keep_alive": "5m", "truncate": false }
+      },
+      "expectedKey": "{\"version\":1,\"model\":\"nomic-embed-text\",\"revision\":\"sha256:abc123\",\"endpoint\":\"http://localhost:11434\",\"deployment\":\"ollama/0.12.0\",\"dimension\":768,\"options\":{\"keep_alive\":\"5m\",\"truncate\":false}}"
+    },
+    {
+      "name": "same model different endpoint",
+      "input": {
+        "model": "nomic-embed-text",
+        "revision": "sha256:abc123",
+        "endpoint": "https://ollama.example.test/base/",
+        "deployment": "ollama/0.12.0",
+        "dimension": 768,
+        "options": { "keep_alive": "5m", "truncate": true }
+      },
+      "expectedKey": "{\"version\":1,\"model\":\"nomic-embed-text\",\"revision\":\"sha256:abc123\",\"endpoint\":\"https://ollama.example.test/base\",\"deployment\":\"ollama/0.12.0\",\"dimension\":768,\"options\":{\"keep_alive\":\"5m\",\"truncate\":true}}"
+    },
+    {
+      "name": "unknown revision remains explicit",
+      "input": {
+        "model": "custom-embedder",
+        "revision": null,
+        "endpoint": "https://ollama.example.test/base/",
+        "deployment": null,
+        "dimension": 384,
+        "options": {}
+      },
+      "expectedKey": "{\"version\":1,\"model\":\"custom-embedder\",\"revision\":null,\"endpoint\":\"https://ollama.example.test/base\",\"deployment\":null,\"dimension\":384,\"options\":{}}"
+    }
+  ]
+}
